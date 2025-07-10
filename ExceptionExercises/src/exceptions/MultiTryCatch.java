@@ -51,7 +51,7 @@ public class MultiTryCatch {
 		}
 	}
 	
-	public static void main(String[] args) throws WeirdStuffHappeningException { //throws is used to catch exceptions on the method level or class level
+	public static void main(String[] args) throws WeirdStuffHappeningException { //is a checked exception and therefore requires to be caught or the method to declare that it throws it, otherwise not compilation.
 		System.out.println("Hello");
 		MultiTryCatch.inputNumbers();
 		try {
@@ -88,7 +88,7 @@ final class DivisibilityException extends RuntimeException { //this exception cl
 //	}
 }
 
-final class WeirdStuffHappeningException extends Throwable { //not recommended to use Throwable here, rather use Exception (checked) or RuntimeException (unchecked)
+final class WeirdStuffHappeningException extends Throwable { //not recommended to use Throwable (checked) here, rather use Exception (checked) or RuntimeException (unchecked)
 	
 	//the difference between checked and unchecked is, that checked is used for expected, recoverable problems and unchecked for programming bugs or logic errors,
 	//meaning that the unchecked exceptions aren't meant to be caught, they are meant to identify bugs in need of fixing
