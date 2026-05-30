@@ -1,0 +1,36 @@
+name: Gitleaks (secrets)
+
+# PR diff scan — same policy as personal-env hub and wp_cloud.
+# Template: personal-env templates/ci/general/
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  gitleaks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install Gitleaks
+        env:
+          GITLEAKS_VERSION: "8.30.1"
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --tlsv1.2 -fsSL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" | sudo tar -xzf - -C /usr/local/bin gitleaks
+          gitleaks version
+
+      - name: Run Gitleaks (PR diff only)
+        run: |
+          set -euo pipefail
+          LOG_OPTS="-p ${{ github.event.pull_request.base.sha }}...${{ github.event.pull_request.head.sha }}"
+          gitleaks detect --source . --redact --verbose --log-opts="${LOG_OPTS}" 2>&1 | tee gitleaks.log
+          exit "${PIPESTATUS[0]}"
