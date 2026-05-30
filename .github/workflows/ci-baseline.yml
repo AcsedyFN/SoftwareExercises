@@ -1,0 +1,21 @@
+name: CI baseline (hub template)
+
+# Fails the PR when required hub CI files are missing or still placeholders.
+# Catalog: personal-env templates/ci/README.md
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Hub CI baseline assessment
+        run: bash scripts/ci-assess.sh

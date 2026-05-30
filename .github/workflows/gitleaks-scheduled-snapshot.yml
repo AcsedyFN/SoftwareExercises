@@ -1,0 +1,39 @@
+name: Gitleaks baseline snapshot
+
+# Full-repo snapshot on a schedule — complements PR diff gitleaks.yml.
+# Template: personal-env templates/ci/platform/github-actions/
+
+on:
+  schedule:
+    - cron: "0 6 1,15 * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/gitleaks-scheduled-snapshot.yml"
+      - ".github/workflows/gitleaks.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  gitleaks-snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install Gitleaks
+        env:
+          GITLEAKS_VERSION: "8.30.1"
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --tlsv1.2 -fsSL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" | sudo tar -xzf - -C /usr/local/bin gitleaks
+          gitleaks version
+
+      - name: Run Gitleaks (full snapshot)
+        run: |
+          set -euo pipefail
+          gitleaks detect --source . --redact --verbose --no-git 2>&1 | tee gitleaks-snapshot.log
+          exit "${PIPESTATUS[0]}"
