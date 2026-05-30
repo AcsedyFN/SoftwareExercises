@@ -1,9 +1,6 @@
 /**
- * 
+ * The Java Cheatsheet — GenericsExercises module.
  */
-/**
- * 
- */
-module GenericsExercises {
-	requires java.base;
+module javacheatsheet.generics {
+    requires java.base;
 }

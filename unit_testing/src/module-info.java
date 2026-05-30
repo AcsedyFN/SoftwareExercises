@@ -1,11 +1,6 @@
 /**
- * 
+ * The Java Cheatsheet — unit testing module.
  */
-/**
- * 
- */
-module unit_testing {
-	requires junit;
-	requires org.junit.jupiter.api;
-	requires org.aspectj.weaver;
+module javacheatsheet.junit.minimal {
+    requires java.base;
 }

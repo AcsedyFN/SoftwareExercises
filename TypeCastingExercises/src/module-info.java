@@ -1,8 +1,6 @@
 /**
- * 
+ * The Java Cheatsheet — TypeCastingExercises module.
  */
-/**
- * 
- */
-module TypeCastingExercises {
+module javacheatsheet.typecasting {
+    requires java.base;
 }

@@ -1,8 +1,6 @@
 /**
- * 
+ * The Java Cheatsheet — EnumerationExercises module.
  */
-/**
- * 
- */
-module EnumerationExercises {
+module javacheatsheet.enumerations {
+    requires java.base;
 }

@@ -1,8 +1,6 @@
 /**
- * 
+ * The Java Cheatsheet — UtilExercises module.
  */
-/**
- * 
- */
-module UtilExercises {
+module javacheatsheet.collections {
+    requires java.base;
 }

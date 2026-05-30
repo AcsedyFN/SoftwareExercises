@@ -1,8 +1,6 @@
 /**
- * 
+ * The Java Cheatsheet — AbstractExercises module.
  */
-/**
- * 
- */
-module AbstractExercises {
+module javacheatsheet.abstracts {
+    requires java.base;
 }

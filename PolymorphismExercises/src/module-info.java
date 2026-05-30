@@ -1,8 +1,6 @@
 /**
- * 
+ * The Java Cheatsheet — PolymorphismExercises module.
  */
-/**
- * 
- */
-module PolymorphismExercises {
+module javacheatsheet.polymorphism {
+    requires java.base;
 }

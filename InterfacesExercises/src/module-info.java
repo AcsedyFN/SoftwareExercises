@@ -1,8 +1,6 @@
 /**
- * 
+ * The Java Cheatsheet — InterfacesExercises module.
  */
-/**
- * 
- */
-module InterfacesExercises {
+module javacheatsheet.interfaces {
+    requires java.base;
 }
