@@ -1,4 +1,4 @@
-# SoftwareExercises — agent notes
+# java-cheatsheet — agent notes
 
 Runnable Java cheatsheet modules (Eclipse-style folders, no root `pom.xml`). CI tests **`junit-basics`** and **`unit_testing`** via Maven; other modules are IDE-run demos.
 
@@ -15,7 +15,7 @@ GitHub also runs **`.github/workflows/ci-baseline.yml`** on pull requests to `ma
 If assessment fails, from the **personal-env hub root**:
 
 ```bash
-bash templates/ci/scripts/apply-ci-template.sh --project projects/SoftwareExercises --stack java-maven-multi --platform github-actions
+bash templates/ci/scripts/apply-ci-template.sh --project projects/java-cheatsheet --stack java-maven-multi --platform github-actions
 ```
 
 Catalog and tiers: personal-env **`templates/ci/README.md`**.
