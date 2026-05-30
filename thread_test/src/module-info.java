@@ -1,10 +1,6 @@
 /**
- * 
+ * The Java Cheatsheet — thread test module.
  */
-/**
- * 
- */
-module thread_test {
-	requires jdk.xml.dom;
-	requires java.management;
+module javacheatsheet.concurrency {
+    requires java.base;
 }

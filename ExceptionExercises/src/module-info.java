@@ -1,8 +1,6 @@
 /**
- * 
+ * The Java Cheatsheet — ExceptionExercises module.
  */
-/**
- * 
- */
-module ExceptionExercises {
+module javacheatsheet.exceptions {
+    requires java.base;
 }

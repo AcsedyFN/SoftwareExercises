@@ -1,43 +1,35 @@
-<project xmlns="http://maven.apache.org/POM/4.0.0" 
-         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
-  
   <modelVersion>4.0.0</modelVersion>
-  <groupId>unit_testing</groupId>
-  <artifactId>unit_testing</artifactId>
-  <version>0.0.1-SNAPSHOT</version>
-
-  <!-- Dependencies Section (Moved before <build>) -->
+  <groupId>javacheatsheet</groupId>
+  <artifactId>junit-minimal</artifactId>
+  <version>1.0.0-SNAPSHOT</version>
+  <name>The Java Cheatsheet — JUnit minimal</name>
+  <properties>
+    <maven.compiler.release>22</maven.compiler.release>
+    <junit.jupiter.version>5.10.2</junit.jupiter.version>
+  </properties>
   <dependencies>
-      <!-- JUnit 5 API -->
-      <dependency>
-          <groupId>org.junit.jupiter</groupId>
-          <artifactId>junit-jupiter-api</artifactId>
-          <version>5.9.2</version>
-          <scope>test</scope>
-      </dependency>
-
-      <!-- JUnit 5 Engine (Required for running tests) -->
-      <dependency>
-          <groupId>org.junit.jupiter</groupId>
-          <artifactId>junit-jupiter-engine</artifactId>
-          <version>5.9.2</version>
-          <scope>test</scope>
-      </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <version>${junit.jupiter.version}</version>
+      <scope>test</scope>
+    </dependency>
   </dependencies>
-
-  <!-- Build Configuration -->
   <build>
-    <sourceDirectory>src</sourceDirectory>
     <plugins>
       <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-compiler-plugin</artifactId>
-        <version>3.8.1</version>
-        <configuration>
-          <release>22</release>  <!-- Ensure JDK 22 is installed -->
-        </configuration>
+        <version>3.13.0</version>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>3.5.2</version>
       </plugin>
     </plugins>
   </build>
-
 </project>

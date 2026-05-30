@@ -1,8 +1,6 @@
 /**
- * 
+ * The Java Cheatsheet — DesignPatternExercises module.
  */
-/**
- * 
- */
-module DesignPatternExercises {
+module javacheatsheet.patterns {
+    requires java.base;
 }
