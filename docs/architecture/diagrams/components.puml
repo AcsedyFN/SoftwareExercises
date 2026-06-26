@@ -1,0 +1,31 @@
+@startuml components
+title Building blocks — java-cheatsheet
+
+package "Eclipse topic modules" {
+  [TypeCastingExercises]
+  [InterfacesExercises]
+  [PolymorphismExercises]
+  [AbstractExercises]
+  [EnumerationExercises]
+  [GenericsExercises]
+  [ExceptionExercises]
+  [UtilExercises]
+  [DesignPatternExercises]
+  [thread_test]
+}
+
+package "Maven CI modules" {
+  [junit-basics]
+  [unit_testing]
+}
+
+package "Hub CI" {
+  [scripts/ci-*.sh]
+  [.github/workflows]
+}
+
+[junit-basics] --> [.github/workflows] : mvn test on PR
+[unit_testing] --> [.github/workflows] : mvn test on PR
+[scripts/ci-*.sh] --> [.github/workflows] : agent summaries
+
+@enduml

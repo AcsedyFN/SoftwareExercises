@@ -1,0 +1,22 @@
+@startuml deployment
+title Deployment — CI only (no production)
+
+node "GitHub" {
+  node "ubuntu-latest runner" as runner {
+    component "JDK 22 (Temurin)" as jdk
+    component "Maven" as mvn
+    artifact "junit-basics" as jb
+    artifact "unit_testing" as ut
+  }
+}
+
+runner --> jb : mvn -B test
+runner --> ut : mvn -B test
+jdk ..> mvn : compiles/tests
+
+note bottom of runner
+  EditorConfig + Gitleaks run separately
+  via ci-baseline / gitleaks workflows
+end note
+
+@enduml

@@ -2,6 +2,11 @@
 
 Runnable Java cheatsheet modules (Eclipse-style folders, no root `pom.xml`). CI tests **`junit-basics`** and **`unit_testing`** via Maven; other modules are IDE-run demos.
 
+## Architecture
+
+As-built structure, ADRs, and diagrams: [`docs/architecture/README.md`](docs/architecture/README.md). Reference repo — documents module layout and CI, not a deployed service.
+
+
 ## Hub CI baseline (mandatory)
 
 This repo is onboarded in **personal-env**. Before handoff or opening a PR, confirm CI matches the hub template catalog:
