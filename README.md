@@ -48,3 +48,7 @@ cd unit_testing && mvn test
 ## History
 
 Evolved from a personal exercise collection (`SoftwareExercises`) into a publication-oriented cheatsheet layout.
+
+## Architecture
+
+Module layout, ADRs, and CI mapping: [`docs/architecture/README.md`](docs/architecture/README.md).

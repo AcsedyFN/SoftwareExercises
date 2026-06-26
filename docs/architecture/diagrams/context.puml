@@ -1,0 +1,21 @@
+@startuml context
+title System Context — java-cheatsheet (reference repo)
+
+actor "Learner" as learner
+rectangle "java-cheatsheet repo" as repo {
+  note right of repo
+    Runnable demos + JUnit examples
+    No deployed service
+  end note
+}
+node "IDE" as ide
+cloud "GitHub Actions" as gha
+
+learner --> ide : import projects,
+run *Demo main
+ide --> repo : reads source
+learner --> repo : clone / browse
+gha --> repo : PR: mvn test
+(Maven modules only)
+
+@enduml
